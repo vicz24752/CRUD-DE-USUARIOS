@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Lista de Usuarios{% endblock %}
+
+{% block content %}
+<div class="container">
+<h2>Usuarios Registrados</h2>
+<table class="user-table">
+<thead>
+<tr>
+<th>ID</th>
+<th>Nombre</th>
+<th>Email</th>
+<th>Acciones</th>
+</tr>
+</thead>
+<tbody>
+{% for user in users %}
+<tr>
+<td>{{ user[0] }}</td>
+<td>{{ user[1] }}</td>
+<td>{{ user[2] }}</td>
+<td>
+<a href="{{ url_for('edit', id=user[0]) }}">Editar</a> |
+<a href="{{ url_for('delete', id=user[0]) }}" onclick="return confirm('¿Estás seguro de que quieres eliminar este usuario?')">Eliminar</a>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endblock %}

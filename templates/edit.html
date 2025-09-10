@@ -1,0 +1,15 @@
+{% extends 'base.html' %} {% block title %}Editar Usuario{% endblock %} {% block content %}
+Editar Usuario
+{{ form.hidden_tag() }}
+{{ form.nombre.label }}
+{{ form.nombre(size=32) }}
+
+{{ form.email.label }}
+{{ form.email(size=32) }}
+
+{{ form.password.label }}
+{{ form.password(size=32) }}
+
+{{ form.submit() }}
+
+{% endblock %}

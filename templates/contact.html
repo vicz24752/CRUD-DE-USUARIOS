@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Contáctanos{% endblock %}
+
+{% block content %}
+<div class="container contact-container">
+<h2 class="form-title">Contáctanos</h2>
+
+    <div class="contact-info">
+        <h3>Información de Contacto</h3>
+        <p><strong>Teléfono:</strong> +58 (424) 528-6089</p>
+        <p>Llámanos o envíanos un mensaje para cualquier consulta.</p>
+    </div>
+
+    <h3 class="form-subtitle">Déjanos tu Comentario</h3>
+    <form method="POST" class="form-container">
+        {{ form.hidden_tag() }}
+        <p>
+            {{ form.nombre.label(class="form-label") }}<br>
+            {{ form.nombre(class="form-input", size=32) }}
+            {% for error in form.nombre.errors %}
+            <span class="form-error">{{ error }}</span>
+            {% endfor %}
+        </p>
+        <p>
+            {{ form.email.label(class="form-label") }}<br>
+            {{ form.email(class="form-input", size=32) }}
+            {% for error in form.email.errors %}
+            <span class="form-error">{{ error }}</span>
+            {% endfor %}
+        </p>
+        <p>
+            {{ form.comentario.label(class="form-label") }}<br>
+            {{ form.comentario(class="form-input form-textarea") }}
+            {% for error in form.comentario.errors %}
+            <span class="form-error">{{ error }}</span>
+            {% endfor %}
+        </p>
+        <p>{{ form.submit(class="form-button") }}</p>
+    </form>
+
+    <a href="https://wa.me/584125551234?text=Hola,%20me%20gustaría%20obtener%20más%20información." class="whatsapp-button" target="_blank">
+        <i class="fab fa-whatsapp"></i> Abrir WhatsApp
+    </a>
+</div>
+
+{% endblock %}

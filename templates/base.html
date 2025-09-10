@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}{% endblock %}</title>
+<!-- Agrega esta línea para vincular tu archivo CSS -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<!-- Font Awesome para los íconos -->
+<link rel="stylesheet" href="https://www.google.com/search?q=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+<header class="navbar">
+<nav class="navbar-container">
+<div class="navbar-brand">
+<a href="{{ url_for('index') }}">Inicio</a>
+</div>
+<ul class="navbar-links">
+<!-- Nuevo menú desplegable -->
+<li class="dropdown">
+<a href="#" class="dropbtn">Menú</a>
+<div class="dropdown-content">
+<a href="{{ url_for('contact') }}">Contáctanos</a>
+</div>
+</li>
+<!-- Mostramos enlaces según si hay una sesión activa -->
+{% if session.get('user_id') %}
+{% if session.get('is_admin') == 1 %}
+<li><a href="{{ url_for('admin') }}">Admin</a></li>
+{% endif %}
+<li><a href="{{ url_for('profile') }}">Mi Perfil</a></li>
+<li><a href="{{ url_for('logout') }}">Cerrar Sesión</a></li>
+{% else %}
+<li><a href="{{ url_for('register') }}">Registrarse</a></li>
+<li><a href="{{ url_for('login') }}">Iniciar Sesión</a></li>
+{% endif %}
+</ul>
+</nav>
+</header>
+<main>
+<div class="container">
+<!-- Muestra los mensajes flash aquí -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+{% for category, message in messages %}
+<div class="flash-message {{ category }}">{{ message }}</div>
+{% endfor %}
+{% endif %}
+{% endwith %}
+
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+    <footer>
+        <p>&copy; 2025 Mi CRUD de registro de usuarios. Desarrollado por Victor Garcia</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Panel de Administración{% endblock %}
+
+{% block content %}
+<div class="container">
+<h2>Panel de Administración</h2>
+<table class="user-table">
+<thead>
+<tr>
+<th>ID</th>
+<th>Nombre</th>
+<th>Email</th>
+<th>Admin</th>
+<th>Acciones</th>
+</tr>
+</thead>
+<tbody>
+{% for user in users %}
+<tr>
+<td>{{ user[0] }}</td>
+<td>{{ user[1] }}</td>
+<td>{{ user[2] }}</td>
+<td>
+{% if user[3] == 1 %}
+Sí
+{% else %}
+No
+{% endif %}
+</td>
+<td>
+<a href="{{ url_for('edit', id=user[0]) }}">Editar</a>
+{% if user[0] != session.get('user_id') %}
+| <a href="{{ url_for('delete', id=user[0]) }}" onclick="return confirm('¿Estás seguro de que quieres eliminar este usuario?')">Eliminar</a>
+{% endif %}
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endblock %}

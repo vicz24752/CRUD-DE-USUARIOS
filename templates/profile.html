@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}Mi Perfil{% endblock %}
+
+{% block content %}
+<div class="container profile-container">
+<h2 class="profile-title">Mi Perfil</h2>
+<div class="profile-card">
+<p><strong>ID:</strong> {{ user[0] }}</p>
+<p><strong>Nombre:</strong> {{ user[1] }}</p>
+<p><strong>Email:</strong> {{ user[2] }}</p>
+<div class="profile-actions">
+<a href="{{ url_for('edit', id=user[0]) }}" class="edit-btn">Editar Perfil</a>
+<a href="{{ url_for('change_password') }}" class="edit-btn">Cambiar Contraseña</a>
+</div>
+</div>
+</div>
+{% endblock %}
